@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>My Tasks</h1>
+
+{% if tasks %}
+    <table>
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Due Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for task in tasks %}
+            <tr class="{% if task.status %}completed{% endif %}">
+                <td>{{ task.title }}</td>
+                <td>{{ task.description or '-' }}</td>
+                <td>{{ task.due_date or '-' }}</td>
+                <td>
+                    {% if task.status %}
+                        ✅ Completed
+                    {% else %}
+                        ⏳ Pending
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{{ url_for('edit_task', id=task.id) }}" class="btn-edit">Edit</a>
+                    <a href="{{ url_for('delete_task', id=task.id) }}" class="btn-delete" onclick="return confirm('Delete this task?')">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>No tasks yet. <a href="{{ url_for('add_task') }}">Create your first task</a>.</p>
+{% endif %}
+{% endblock %}
